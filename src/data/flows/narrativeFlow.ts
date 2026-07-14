@@ -247,7 +247,7 @@ export const narrativeFlow: CategoryFlow = {
           category: 'specialist',
         },
         { id: 'n-s6-integrator', label: 'Monitoring productivity metrics and workflow data to identify opportunities for improvement to stakeholders', 
-          chipLabel: 'Monitoring metrics and analyzing workflow data',
+          chipLabel: 'Monitoring metrics and workflow data',
           category: 'integrator' },
       ],
     },
