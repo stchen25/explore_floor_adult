@@ -31,39 +31,14 @@ export const narrativeFlow: CategoryFlow = {
       type: 'mc',
       id: 'n-q0',
       prompt: "Let's start with some basic questions...",
-      question: 'Do you have any experience in this field?',
+      question: 'What is the highest level of education you have completed?',
       choices: [
-        { id: 'n-q0-yes', label: 'Yes', categories: [] },
-        { id: 'n-q0-no', label: 'No', categories: [] },
+        { id: 'n-q0-hs', label: 'High school (or equivalent)', categories: ['technician'] },
+        { id: 'n-q0-ba', label: "Bachelor's Degree", categories: ['specialist', 'integrator'] },
+        { id: 'n-q0-ba', label: "Graduate Degree (Masters, PhD, or Professional)", chipLabel: "Graduate degree", categories: ['specialist', 'integrator'] }
       ],
     },
-    {
-      type: 'mc',
-      id: 'n-q1',
-      question: 'Are you planning on going to college?',
-      choices: [
-        { id: 'n-q1-yes', label: 'Yes', categories: [] }, // education defers to Q2
-        { id: 'n-q1-no', label: 'No', categories: ['technician'], branchTo: 'n-q3' }, // level 0
-      ],
-    },
-    {
-      type: 'mc',
-      id: 'n-q2',
-      // Self-contained on purpose: "How long?" alone leaned on the previous question for meaning,
-      // and the lead-in line is exactly what testers skip. The full question stands on its own.
-      question: 'How long would you want to attend college?',
-      choices: [
-        // "1-2 years" matches no role (above HS, below Bachelor's) — unscored on purpose.
-        { id: 'n-q2-short', label: 'Little as possible (1-2 years)', categories: [] },
-        { id: 'n-q2-typical', label: 'Typical (4 years)', categories: ['specialist', 'integrator'] }, // level 2
-        {
-          id: 'n-q2-long',
-          label: 'Long as possible (4+ years)',
-          categories: ['specialist', 'integrator'],
-        }, // level 2
-        { id: 'n-q2-whatever', label: 'Whatever', categories: [] }, // noncommittal — unscored (D-023)
-      ],
-    },
+
     {
       type: 'mc',
       id: 'n-q3',
@@ -89,12 +64,12 @@ export const narrativeFlow: CategoryFlow = {
       choices: [
         {
           id: 'n-q4-hands',
-          label: 'Doing hands-on work to keep things running',
-          chipLabel: 'Hands-on work',
+          label: 'Training robots on different tasks',
+          chipLabel: 'Training robots',
           categories: ['technician'],
         },
-        { id: 'n-q4-typing', label: 'Typing on a computer', categories: ['specialist'] },
-        { id: 'n-q4-leading', label: 'Leading others', categories: ['integrator'] },
+        { id: 'n-q4-typing', label: 'Design and program robotics applications', categories: ['specialist'] },
+        { id: 'n-q4-leading', label: 'Leading robotics projects and analyzing their impact at a high level', chipLabel: ' Leading robotics projects', categories: ['integrator'] },
       ],
     },
     {
